@@ -9,11 +9,10 @@
     <color name="background_menu_top">#2D8B9C</color>
     <color name="background_menu_top_error">#9C2D2D</color>
     <color name="background_menu_element">#3299AB</color>
-    <color name="background_ripple_effect">#A6A6A6</color>
+    <color name="background_ripple_effect">#A78BFA</color>
 
-    <color name="button_background">#DDE0E1</color>
-    <color name="button_background_selected">#BFC7CA</color>
-    <color name="dialog_background">#F4F4F4</color>
+<color name="button_background">#1E1C2C</color>
+<color name="button_background_selected">#2A2345</color>
 
     <color name="menu_bar">#EBF4F3</color>
     <color name="menu_bar_text">#EBF4F3</color>
