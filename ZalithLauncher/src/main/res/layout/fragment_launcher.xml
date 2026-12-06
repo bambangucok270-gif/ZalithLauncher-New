@@ -274,10 +274,8 @@
                         android:text="@string/version_no_versions"
                         android:textColor="#AAA6B8"
                         android:textSize="10sp"/>
-                </LinearLayout>
-              </
-              com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
-
+                                </LinearLayout>
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/manager_profile_button"
                 android:layout_width="58dp"
