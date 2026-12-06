@@ -57,7 +57,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ZalithLauncherNew-1.0.0-Genesis ${{ matrix.arch }}
-          path: ZalithLauncherNew/build/outputs/apk/release/*
+          path: ZalithLauncher/build/outputs/apk/release/*
 
   BuildDebug:
     if: "startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main'"
