@@ -14,6 +14,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Zalith Launcher"
+rootProject.name = "Zalith Launcher New"
 include(":jre_lwjgl3glfw")
-include(":ZalithLauncher")
+include(":ZalithLauncherNew")
