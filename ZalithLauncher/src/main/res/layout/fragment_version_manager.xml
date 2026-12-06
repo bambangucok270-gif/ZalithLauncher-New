@@ -17,7 +17,7 @@
         android:layout_marginVertical="@dimen/_12sdp"
         android:layout_marginEnd="@dimen/_6sdp"
         android:layout_weight="1"
-        android:background="@drawable/background_card"
+        android:background="@drawable/background_home_item"
         android:padding="@dimen/_2sdp"
         android:fillViewport="true"
         tools:ignore="MissingConstraints">
@@ -34,8 +34,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/version_manager_shortcuts"
-
-                android:textColor="@color/primary_text"
+                android:textColor="#FFFFFF"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent"
@@ -230,7 +229,7 @@
         android:layout_marginEnd="@dimen/_12sdp"
         android:layout_marginVertical="@dimen/_12sdp"
         android:layout_weight="1"
-        android:background="@drawable/background_card"
+        android:background="@drawable/background_home_item"
         android:padding="@dimen/_2sdp"
         android:fillViewport="true"
         tools:ignore="MissingConstraints">
@@ -247,8 +246,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/version_manager_title"
-
-                android:textColor="@color/primary_text"
+                android:textColor="#FFFFFF"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent"
@@ -350,4 +348,3 @@
     </ScrollView>
 
 </LinearLayout>
-
