@@ -97,6 +97,7 @@ public class MainMenuFragment extends FragmentWithAnim {
         });
 
         binding.playButton.setOnClickListener(v -> EventBus.getDefault().post(new LaunchGameEvent()));
+        binding.playButton.setBackgroundResource(R.drawable.background_home_item);
 
         binding.versionName.setSelected(true);
         binding.versionInfo.setSelected(true);
