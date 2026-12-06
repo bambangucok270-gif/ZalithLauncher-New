@@ -53,7 +53,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginBottom="9dp"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_home_item"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="12dp"
                     app:ripple_for_relative="true">
@@ -82,7 +82,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginBottom="9dp"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_home_item"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="12dp"
                     app:ripple_for_relative="true">
@@ -111,7 +111,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginBottom="9dp"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_home_item"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="12dp"
                     app:ripple_for_relative="true">
@@ -140,7 +140,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginBottom="9dp"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_home_item"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="12dp"
                     app:ripple_for_relative="true">
@@ -169,7 +169,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginBottom="9dp"
-                    android:background="@drawable/background_item"
+                    android:background="@drawable/background_home_item"
                     android:gravity="center_vertical"
                     android:paddingHorizontal="12dp"
                     app:ripple_for_relative="true">
