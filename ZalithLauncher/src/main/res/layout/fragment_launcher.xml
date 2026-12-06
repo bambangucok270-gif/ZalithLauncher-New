@@ -298,7 +298,7 @@
                 android:id="@+id/play_button"
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
-                android:background="@drawable/background_item"
+                android:background="@drawable/background_home_item"
                 android:text="@string/main_launch"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
