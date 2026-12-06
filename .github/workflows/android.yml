@@ -1,4 +1,4 @@
-name: Android CI
+Name: Android CI
 
 on:
   push:
