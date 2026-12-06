@@ -6,6 +6,7 @@
     android:layout_height="wrap_content"
     android:minWidth="@dimen/dialog_min_width"
     android:orientation="vertical"
+    android:background="@drawable/background_home_item"
     android:padding="@dimen/_12sdp">
 
     <TextView
@@ -14,6 +15,7 @@
         android:layout_gravity="center"
         android:singleLine="true"
         android:text="@string/update_dialog_title"
+        android:textColor="#FFFFFF"
         android:textSize="@dimen/_14ssp"
         android:textStyle="bold" />
 
@@ -38,6 +40,7 @@
                 android:layout_marginBottom="@dimen/_8sdp"
                 android:textSize="@dimen/_13sdp"
                 android:textStyle="bold"
+                android:textColor="#FFFFFF"
                 android:gravity="center_horizontal"
                 android:visibility="gone"
                 tools:text="New Update!" />
@@ -53,6 +56,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
+                    android:textColor="#FFFFFF"
                     tools:text="Version Name!"/>
 
                 <TextView
@@ -61,6 +65,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
+                    android:textColor="#AAA6B8"
                     tools:text="Update Time!"/>
 
             </LinearLayout>
@@ -76,6 +81,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
+                    android:textColor="#AAA6B8"
                     tools:text="File Size!"/>
 
                 <TextView
@@ -84,6 +90,7 @@
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:singleLine="true"
+                    android:textColor="#A78BFA"
                     tools:text="Version Type!"/>
 
             </LinearLayout>
