@@ -137,19 +137,25 @@ android {
         }
     }
 
-    splits {
-        val arch = System.getProperty("arch", "all")
-        if (arch != "all") {
-            abi {
-                isEnable = true
-                reset()
-                when (arch) (
-                    "arm64" -> include("arm64-v8a")
-                    
-                }
+    
+splits {
+    val arch = System.getProperty("arch", "all")
+
+    if (arch != "all") {
+        abi {
+            isEnable = true
+            reset()
+
+            when (arch) {
+                "arm64" -> include("arm64-v8a")
+                "arm32" -> include("armeabi-v7a")
+                "x86" -> include("x86")
+                "x86_64" -> include("x86_64")
+                else -> include("arm64-v8a")
             }
         }
     }
+}
 
     ndkVersion = "25.2.9519653"
 
