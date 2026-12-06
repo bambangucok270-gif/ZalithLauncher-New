@@ -143,11 +143,9 @@ android {
             abi {
                 isEnable = true
                 reset()
-                when (arch) {
-                    "arm" -> include("armeabi-v7a")
+                when (arch) (
                     "arm64" -> include("arm64-v8a")
-                    "x86" -> include("x86")
-                    "x86_64" -> include("x86_64")
+                    
                 }
             }
         }
