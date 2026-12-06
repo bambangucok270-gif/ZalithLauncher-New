@@ -2,48 +2,44 @@
     <img width="256" src="ZalithLauncher/src/main/res/drawable/app_name_title.png"></img>
 </div>
 
-<div align="center">
+<h1 align="center">Zalith Launcher New</h1>
 
-[![Android CI](https://github.com/ZalithLauncher/ZalithLauncher/actions/workflows/android.yml/badge.svg)](https://github.com/ZalithLauncher/ZalithLauncher/actions/workflows/android.yml)
-![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher/total)
-[![Discord](https://img.shields.io/discord/1409012263423185039?label=Discord&logo=discord&color=7289DA)](https://discord.gg/yDDkTHp4cJ)
-[![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)
-<!-- [![QQ](https://img.shields.io/badge/QQ-blue)](https://qm.qq.com/q/2MVxS0B29y) -->
+<p align="center">A Minecraft: Java Edition launcher for Android with a fresh new look.</p>
 
-</div>
+- Zalith Launcher New is an **unofficial fork** of [Zalith Launcher 1 Reborn](https://github.com/Zack694/ZalithLauncher-Reborn), which is derived from [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher) and based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher).
+- The goal of this project is to deliver a more modern and attractive launcher interface while keeping the original Zalith Launcher functionality intact.
 
-- <a href="/README_ZH_CN.md">简体中文</a>丨<a href="/README-ZH_TW.md">繁體中文</a>
-- Zalith Launcher is a Minecraft launcher based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) that runs [Minecraft: Java Edition](https://www.minecraft.net/) on Android devices.
-- Zalith Launcher aims to enhance user experience by redesigning the app interface, adding more practical features, and lowering the barrier to entry, making it easier for more people to enjoy Minecraft.
+> [!NOTE]
+> This project is under active development. The UI and features may change at any time.
 
-> [!WARNING]
-> Attention! This project is only a **community remake**, just like PojavLauncher is developed based on [Boardwalk](https://github.com/zhuowei/Boardwalk).  
-> We are planning to build the official website [zalithlauncher.cn](https://zalithlauncher.cn). Please note, our website domain ends with `.cn`, not `.com`! **That is not our site!** We do not participate in, accept, or trust that site! Please be careful to distinguish it and protect your personal privacy!
+<h2 align="center">Work in Progress</h2>
 
-<h2 align="center">New Features</h2>
+- [ ] New modern launcher UI (done step by step, starting with the Home page)
+- [ ] Custom Minecraft skin system
+- [ ] UI animations
+- [ ] Keeping stability and compatibility with the original Zalith Launcher features
 
-- [x] Refactored app layout for improved aesthetics and usability.
-- [x] Built-in simple file manager to eliminate worries about Android permission restrictions!
-- [x] Better version management, customizable game directory location, allowing settings in external storage directories.
-- [x] Add more renderers, with support for renderer plugins!
-- [x] Download Mods, ModPacks, resource packs, saves, and shader packs directly within the launcher!
-- [x] Customizable virtual mouse icon and launcher background image.
-- [x] Light and dark themes available.
-- [x] And more features!
+<h2 align="center">Features Inherited from Zalith Launcher</h2>
 
-<h2 align="center">Screenshots</h2>
+- Built-in simple file manager, so you don't have to worry about Android permission restrictions.
+- Better version management, with a customizable game directory, including external storage.
+- Multiple renderers, with support for renderer plugins.
+- Download mods, modpacks, resource packs, saves, and shader packs directly in the launcher.
+- Customizable virtual mouse icon and launcher background image.
+- Light and dark themes.
 
-![Screenshot1](/.github/images/Screenshot_Launcher_Light_EN_US.jpg)
-![Screenshot2](/.github/images/Screenshot_Launcher_Dark_EN_US.jpg)
-![Screenshot3](/.github/images/Screenshot_Game_EN_US.jpg)
+<h2 align="center">Build</h2>
+
+- Built with GitHub Actions (Gradle) for the **arm64-v8a** architecture only.
+- Build outputs can be downloaded from the **Actions** tab of this repository.
 
 <h2 align="center">License</h2>
 
-- Zalith Launcher is open source under the GPL v3 license.
+- This project is released under the **GPL v3** license, the same as Zalith Launcher.
 
 <h2 align="center">Special Thanks</h2>
 
-This project uses several useful code libraries. Special thanks to them!
+Thanks to the Zalith Launcher team, the developers of Zalith Launcher 1 Reborn, PojavLauncher, and the libraries below.
 
 #### Code Libraries Used by PojavLauncher
 
