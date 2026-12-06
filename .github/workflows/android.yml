@@ -30,7 +30,8 @@ jobs:
 
       - name: Decode Keystore
         run: |
-          echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 --decode > $GITHUB_WORKSPACE/release.jks
+          echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 --decode > "$GITHUB_WORKSPACE/release.jks"
+          test -s "$GITHUB_WORKSPACE/release.jks"
 
       - name: Build JRE JAR files
         run: |
@@ -38,32 +39,54 @@ jobs:
           mkdir -p out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
-      - name: Build Release ${{ matrix.arch }}
+      - name: Find and Build Release
         env:
           MOVTERY_KEYSTORE_PASSWORD: ${{ secrets.MOVTERY_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.RELEASE_ALIAS }}
         run: |
           chmod +x gradlew
-          ./gradlew :ZalithLauncherNew:assembleRelease -Darch=${{ matrix.arch }} \
-            -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/release.jks \
-            -Pandroid.injected.signing.store.password=$MOVTERY_KEYSTORE_PASSWORD \
-            -Pandroid.injected.signing.key.alias=$KEY_ALIAS \
-            -Pandroid.injected.signing.key.password=$MOVTERY_KEYSTORE_PASSWORD
+
+          TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
+
+          echo "$TASKS"
+
+          if echo "$TASKS" | grep -Eq '^[[:space:]]*assembleArm64Release[[:space:]]+-'; then
+            TASK="assembleArm64Release"
+          elif echo "$TASKS" | grep -Eq '^[[:space:]]*assembleRelease[[:space:]]+-'; then
+            TASK="assembleRelease"
+          elif echo "$TASKS" | grep -Eq '^[[:space:]]*assemble[[:space:]]+-'; then
+            TASK="assemble"
+          else
+            echo "No supported Release build task found."
+            exit 1
+          fi
+
+          echo "Building with task: $TASK"
+
+          ./gradlew ":ZalithLauncherNew:$TASK" -Darch=${{ matrix.arch }} \
+            -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/release.jks" \
+            -Pandroid.injected.signing.store.password="$MOVTERY_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$MOVTERY_KEYSTORE_PASSWORD" \
+            --no-daemon
 
       - name: Rename Release APK
         run: |
-          APK=$(find ZalithLauncherNew/build/outputs/apk/release -name "*.apk" -type f | head -n 1)
+          APK=$(find ZalithLauncherNew/build/outputs/apk -type f -name "*.apk" | grep -i release | head -n 1)
+
           if [ -z "$APK" ]; then
             echo "Release APK not found!"
+            find ZalithLauncherNew/build/outputs -type f
             exit 1
           fi
-          cp "$APK" ZalithLauncherNew/build/outputs/apk/release/ZalithLauncherNew-arm64.apk
 
-      - name: Upload Release ${{ matrix.arch }}
+          cp "$APK" ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-arm64.apk
+
+      - name: Upload Release
         uses: actions/upload-artifact@v4
         with:
-          name: ZalithLauncherNew-1.0.0-Genesis-${{ matrix.arch }}
-          path: ZalithLauncherNew/build/outputs/apk/release/ZalithLauncherNew-arm64.apk
+          name: ZalithLauncherNew-1.0.0-Genesis-arm64
+          path: ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-arm64.apk
           if-no-files-found: error
 
   BuildDebug:
@@ -91,24 +114,45 @@ jobs:
           mkdir -p out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
-      - name: Build Debug ${{ matrix.arch }}
+      - name: Find and Build Debug
         run: |
           chmod +x gradlew
-          ./gradlew :ZalithLauncherNew:assembleDebug -Darch=${{ matrix.arch }}
+
+          TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
+
+          echo "$TASKS"
+
+          if echo "$TASKS" | grep -Eq '^[[:space:]]*assembleArm64Debug[[:space:]]+-'; then
+            TASK="assembleArm64Debug"
+          elif echo "$TASKS" | grep -Eq '^[[:space:]]*assembleDebug[[:space:]]+-'; then
+            TASK="assembleDebug"
+          elif echo "$TASKS" | grep -Eq '^[[:space:]]*assemble[[:space:]]+-'; then
+            TASK="assemble"
+          else
+            echo "No supported Debug build task found."
+            exit 1
+          fi
+
+          echo "Building with task: $TASK"
+
+          ./gradlew ":ZalithLauncherNew:$TASK" -Darch=${{ matrix.arch }} --no-daemon
 
       - name: Rename Debug APK
         run: |
-          APK=$(find ZalithLauncherNew/build/outputs/apk/debug -name "*.apk" -type f | head -n 1)
+          APK=$(find ZalithLauncherNew/build/outputs/apk -type f -name "*.apk" | grep -i debug | head -n 1)
+
           if [ -z "$APK" ]; then
             echo "Debug APK not found!"
+            find ZalithLauncherNew/build/outputs -type f
             exit 1
           fi
-          cp "$APK" ZalithLauncherNew/build/outputs/apk/debug/ZalithLauncherNew-debug-arm64.apk
 
-      - name: Upload Debug ${{ matrix.arch }}
+          cp "$APK" ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-debug-arm64.apk
+
+      - name: Upload Debug
         uses: actions/upload-artifact@v4
         with:
-          name: ZalithLauncherNew-Debug-${{ matrix.arch }}
-          path: ZalithLauncherNew/build/outputs/apk/debug/ZalithLauncherNew-debug-arm64.apk
+          name: ZalithLauncherNew-Debug-arm64
+          path: ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-debug-arm64.apk
           if-no-files-found: error
           
