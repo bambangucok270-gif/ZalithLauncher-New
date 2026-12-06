@@ -5,8 +5,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginVertical="@dimen/_4sdp"
+    android:layout_marginHorizontal="@dimen/_8sdp"
     android:paddingVertical="@dimen/_12sdp"
-    android:background="@drawable/background_item"
+    android:background="@drawable/background_home_item"
     app:ripple_for_constraint="true">
 
     <com.google.android.material.imageview.ShapeableImageView
@@ -29,6 +30,7 @@
         android:layout_marginHorizontal="@dimen/_15sdp"
         android:singleLine="true"
         android:text="Control Name"
+        android:textColor="#FFFFFF"
         android:textSize="@dimen/_14sdp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
@@ -44,6 +46,7 @@
         android:layout_centerVertical="true"
         android:maxLines="2"
         android:text="@string/controls_info_no_info"
+        android:textColor="#AAA6B8"
         android:textSize="@dimen/_12sdp"
         app:layout_constraintEnd_toEndOf="@+id/title"
         app:layout_constraintStart_toStartOf="@+id/title"
