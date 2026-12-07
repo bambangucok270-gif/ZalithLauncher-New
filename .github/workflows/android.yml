@@ -49,7 +49,15 @@ jobs:
         run: |
           chmod +x gradlew
 
+          echo "=== AVAILABLE GRADLE TASKS ==="
+
+          ./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon
+
+          echo "=== CHECK RELEASE TASKS ==="
+
           TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
+
+          echo "$TASKS" | grep -iE 'assemble.*release|package.*release' || true
 
           if echo "$TASKS" | grep -Eq '^[[:space:]]*assembleArm64Release([[:space:]]|$)'; then
             TASK="assembleArm64Release"
@@ -60,7 +68,7 @@ jobs:
             exit 1
           fi
 
-          echo "Building: $TASK"
+          echo "Building task: $TASK"
 
           ./gradlew ":ZalithLauncherNew:$TASK" \
             -Darch=${{ matrix.arch }} \
@@ -72,26 +80,26 @@ jobs:
 
       - name: Rename Release APK
         run: |
+          mkdir -p output
+
           APK=$(find ZalithLauncherNew/build/outputs/apk \
-            -type f -iname "*.apk" \
-            ! -name "ZalithLauncherNew-arm64.apk" \
+            -type f -name "*.apk" \
             | grep -i release \
-            | grep -Ei 'arm64|arm64-v8a' \
             | head -n 1)
 
           if [ -z "$APK" ]; then
-            echo "ARM64 Release APK not found!"
+            echo "Release APK not found!"
             find ZalithLauncherNew/build/outputs -type f
             exit 1
           fi
 
-          cp "$APK" ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-arm64.apk
+          cp "$APK" output/ZalithLauncherNew-arm64.apk
 
       - name: Upload Release
         uses: actions/upload-artifact@v4
         with:
           name: ZalithLauncherNew-1.0.0-Genesis-arm64
-          path: ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-arm64.apk
+          path: output/ZalithLauncherNew-arm64.apk
           if-no-files-found: error
 
   BuildDebug:
@@ -123,7 +131,15 @@ jobs:
         run: |
           chmod +x gradlew
 
+          echo "=== AVAILABLE GRADLE TASKS ==="
+
+          ./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon
+
           TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
+
+          echo "=== CHECK DEBUG TASKS ==="
+
+          echo "$TASKS" | grep -iE 'assemble.*debug|package.*debug' || true
 
           if echo "$TASKS" | grep -Eq '^[[:space:]]*assembleArm64Debug([[:space:]]|$)'; then
             TASK="assembleArm64Debug"
@@ -134,7 +150,7 @@ jobs:
             exit 1
           fi
 
-          echo "Building: $TASK"
+          echo "Building task: $TASK"
 
           ./gradlew ":ZalithLauncherNew:$TASK" \
             -Darch=${{ matrix.arch }} \
@@ -142,25 +158,24 @@ jobs:
 
       - name: Rename Debug APK
         run: |
+          mkdir -p output
+
           APK=$(find ZalithLauncherNew/build/outputs/apk \
-            -type f -iname "*.apk" \
-            ! -name "ZalithLauncherNew-debug-arm64.apk" \
+            -type f -name "*.apk" \
             | grep -i debug \
-            | grep -Ei 'arm64|arm64-v8a' \
             | head -n 1)
 
           if [ -z "$APK" ]; then
-            echo "ARM64 Debug APK not found!"
+            echo "Debug APK not found!"
             find ZalithLauncherNew/build/outputs -type f
             exit 1
           fi
 
-          cp "$APK" ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-debug-arm64.apk
+          cp "$APK" output/ZalithLauncherNew-debug-arm64.apk
 
       - name: Upload Debug
         uses: actions/upload-artifact@v4
         with:
           name: ZalithLauncherNew-Debug-arm64
-          path: ZalithLauncherNew/build/outputs/apk/ZalithLauncherNew-debug-arm64.apk
+          path: outpu/ZalithLauncherNew-debug-arm64.apk
           if-no-files-found: error
-          
