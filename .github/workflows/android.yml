@@ -1,3 +1,4 @@
+
 name: Android CI
 
 on:
@@ -31,6 +32,34 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Diagnose Android Module
+        run: |
+          echo "=== ROOT DIRECTORY ==="
+          pwd
+          ls -la
+
+          echo "=== SETTINGS FILE ==="
+          cat settings.gradle.kts
+
+          echo "=== MODULE DIRECTORY ==="
+          ls -la ZalithLauncherNew
+
+          echo "=== BUILD FILE CHECK ==="
+          test -f ZalithLauncherNew/build.gradle.kts
+
+          echo "=== ROOT BUILD FILE ==="
+          cat build.gradle.kts
+
+          echo "=== GRADLE PROJECTS ==="
+          chmod +x gradlew
+          ./gradlew projects --no-daemon
+
+          echo "=== MODULE PROPERTIES ==="
+          ./gradlew :ZalithLauncherNew:properties --no-daemon
+
+          echo "=== ANDROID TASKS ==="
+          ./gradlew :ZalithLauncherNew:tasks --all --no-daemon
+
       - name: Decode Keystore
         run: |
           echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 --decode > "$GITHUB_WORKSPACE/release.jks"
@@ -38,7 +67,6 @@ jobs:
 
       - name: Build JRE JAR files
         run: |
-          chmod +x gradlew
           mkdir -p out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
@@ -47,13 +75,7 @@ jobs:
           MOVTERY_KEYSTORE_PASSWORD: ${{ secrets.MOVTERY_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.RELEASE_ALIAS }}
         run: |
-          chmod +x gradlew
-
-          echo "=== AVAILABLE GRADLE TASKS ==="
-
-          ./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon
-
-          echo "=== CHECK RELEASE TASKS ==="
+          echo "=== FIND RELEASE TASK ==="
 
           TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
 
@@ -67,8 +89,6 @@ jobs:
             echo "Release task not found!"
             exit 1
           fi
-
-          echo "Building task: $TASK"
 
           ./gradlew ":ZalithLauncherNew:$TASK" \
             -Darch=${{ matrix.arch }} \
@@ -121,23 +141,38 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build JRE JAR files
+      - name: Diagnose Android Module
         run: |
           chmod +x gradlew
+
+          echo "=== ROOT DIRECTORY ==="
+          ls -la
+
+          echo "=== MODULE DIRECTORY ==="
+          ls -la ZalithLauncherNew
+
+          echo "=== BUILD FILE CHECK ==="
+          test -f ZalithLauncherNew/build.gradle.kts
+
+          echo "=== GRADLE PROJECTS ==="
+          ./gradlew projects --no-daemon
+
+          echo "=== MODULE PROPERTIES ==="
+          ./gradlew :ZalithLauncherNew:properties --no-daemon
+
+          echo "=== ANDROID TASKS ==="
+          ./gradlew :ZalithLauncherNew:tasks --all --no-daemon
+
+      - name: Build JRE JAR files
+        run: |
           mkdir -p out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
       - name: Find and Build Debug
         run: |
-          chmod +x gradlew
-
-          echo "=== AVAILABLE GRADLE TASKS ==="
-
-          ./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon
+          echo "=== FIND DEBUG TASK ==="
 
           TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
-
-          echo "=== CHECK DEBUG TASKS ==="
 
           echo "$TASKS" | grep -iE 'assemble.*debug|package.*debug' || true
 
@@ -149,8 +184,6 @@ jobs:
             echo "Debug task not found!"
             exit 1
           fi
-
-          echo "Building task: $TASK"
 
           ./gradlew ":ZalithLauncherNew:$TASK" \
             -Darch=${{ matrix.arch }} \
@@ -177,5 +210,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ZalithLauncherNew-Debug-arm64
-          path: outpu/ZalithLauncherNew-debug-arm64.apk
+          path: output/ZalithLauncherNew-debug-arm64.apk
           if-no-files-found: error
+          
