@@ -42,7 +42,7 @@ jobs:
           cat settings.gradle.kts
 
           echo "=== MODULE DIRECTORY ==="
-          ls -la ZalithLauncherNew
+          ls -la ZalithLauncher
 
           echo "=== BUILD FILE CHECK ==="
           test -f ZalithLauncherNew/build.gradle.kts
