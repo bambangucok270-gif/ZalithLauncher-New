@@ -1,7 +1,9 @@
+
 pluginManagement {
     repositories {
         gradlePluginPortal()
         google()
+        mavenCentral()
     }
 }
 
@@ -15,6 +17,13 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Zalith Launcher New"
+
 include(":ZalithLauncherNew")
 include(":jre_lwjgl3glfw")
 
+// Verify module directories
+project(":ZalithLauncherNew").projectDir =
+    file("ZalithLauncherNew")
+
+project(":jre_lwjgl3glfw").projectDir =
+    file("jre_lwjgl3glfw")
