@@ -15,14 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Zalith Launcher New"
+rootProject.name = "Zalith Launcher"
 
-include(":ZalithLauncherNew")
+include(":ZalithLauncher")
 include(":jre_lwjgl3glfw")
-
-// Verify module directories
-project(":ZalithLauncherNew").projectDir =
-    file("ZalithLauncher")
-
-project(":jre_lwjgl3glfw").projectDir =
-    file("jre_lwjgl3glfw")
