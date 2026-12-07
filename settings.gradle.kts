@@ -1,4 +1,3 @@
-
 pluginManagement {
     repositories {
         gradlePluginPortal()
@@ -23,7 +22,7 @@ include(":jre_lwjgl3glfw")
 
 // Verify module directories
 project(":ZalithLauncherNew").projectDir =
-    file("ZalithLauncherNew")
+    file("ZalithLauncher")
 
 project(":jre_lwjgl3glfw").projectDir =
     file("jre_lwjgl3glfw")
