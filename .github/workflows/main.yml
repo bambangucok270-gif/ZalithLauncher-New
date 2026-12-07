@@ -23,12 +23,12 @@ jobs:
       run: chmod +x gradlew
 
     - name: Build APK
-      run: ./gradlew :ZalithLauncher:assembleDebug
+      run: ./gradlew :ZalithLauncherNew:assembleDebug
       env:
         CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
-        name: ZalithLauncher-Modified
-        path: ZalithLauncher/build/outputs/apk/debug/*.apk
+        name: ZalithLauncherNew-Modified
+        path: ZalithLauncherNew/build/outputs/apk/debug/*.apk
