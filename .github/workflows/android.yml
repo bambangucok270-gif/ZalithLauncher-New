@@ -1,4 +1,3 @@
-
 name: Android CI
 
 on:
@@ -45,7 +44,7 @@ jobs:
           ls -la ZalithLauncher
 
           echo "=== BUILD FILE CHECK ==="
-          test -f ZalithLauncherNew/build.gradle.kts
+          test -f ZalithLauncher/build.gradle.kts
 
           echo "=== ROOT BUILD FILE ==="
           cat build.gradle.kts
@@ -55,10 +54,10 @@ jobs:
           ./gradlew projects --no-daemon
 
           echo "=== MODULE PROPERTIES ==="
-          ./gradlew :ZalithLauncherNew:properties --no-daemon
+          ./gradlew :ZalithLauncher:properties --no-daemon
 
           echo "=== ANDROID TASKS ==="
-          ./gradlew :ZalithLauncherNew:tasks --all --no-daemon
+          ./gradlew :ZalithLauncher:tasks --all --no-daemon
 
       - name: Decode Keystore
         run: |
@@ -77,7 +76,7 @@ jobs:
         run: |
           echo "=== FIND RELEASE TASK ==="
 
-          TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
+          TASKS=$(./gradlew :ZalithLauncher:tasks --all --console=plain --no-daemon)
 
           echo "$TASKS" | grep -iE 'assemble.*release|package.*release' || true
 
@@ -90,7 +89,7 @@ jobs:
             exit 1
           fi
 
-          ./gradlew ":ZalithLauncherNew:$TASK" \
+          ./gradlew ":ZalithLauncher:$TASK" \
             -Darch=${{ matrix.arch }} \
             -Pandroid.injected.signing.store.file="$GITHUB_WORKSPACE/release.jks" \
             -Pandroid.injected.signing.store.password="$MOVTERY_KEYSTORE_PASSWORD" \
@@ -102,24 +101,24 @@ jobs:
         run: |
           mkdir -p output
 
-          APK=$(find ZalithLauncherNew/build/outputs/apk \
+          APK=$(find ZalithLauncher/build/outputs/apk \
             -type f -name "*.apk" \
             | grep -i release \
             | head -n 1)
 
           if [ -z "$APK" ]; then
             echo "Release APK not found!"
-            find ZalithLauncherNew/build/outputs -type f
+            find ZalithLauncher/build/outputs -type f
             exit 1
           fi
 
-          cp "$APK" output/ZalithLauncherNew-arm64.apk
+          cp "$APK" output/ZalithLauncher-arm64.apk
 
       - name: Upload Release
         uses: actions/upload-artifact@v4
         with:
-          name: ZalithLauncherNew-1.0.0-Genesis-arm64
-          path: output/ZalithLauncherNew-arm64.apk
+          name: ZalithLauncher-1.0.0-Genesis-arm64
+          path: output/ZalithLauncher-arm64.apk
           if-no-files-found: error
 
   BuildDebug:
@@ -149,19 +148,19 @@ jobs:
           ls -la
 
           echo "=== MODULE DIRECTORY ==="
-          ls -la ZalithLauncherNew
+          ls -la ZalithLauncher
 
           echo "=== BUILD FILE CHECK ==="
-          test -f ZalithLauncherNew/build.gradle.kts
+          test -f ZalithLauncher/build.gradle.kts
 
           echo "=== GRADLE PROJECTS ==="
           ./gradlew projects --no-daemon
 
           echo "=== MODULE PROPERTIES ==="
-          ./gradlew :ZalithLauncherNew:properties --no-daemon
+          ./gradlew :ZalithLauncher:properties --no-daemon
 
           echo "=== ANDROID TASKS ==="
-          ./gradlew :ZalithLauncherNew:tasks --all --no-daemon
+          ./gradlew :ZalithLauncher:tasks --all --no-daemon
 
       - name: Build JRE JAR files
         run: |
@@ -172,7 +171,7 @@ jobs:
         run: |
           echo "=== FIND DEBUG TASK ==="
 
-          TASKS=$(./gradlew :ZalithLauncherNew:tasks --all --console=plain --no-daemon)
+          TASKS=$(./gradlew :ZalithLauncher:tasks --all --console=plain --no-daemon)
 
           echo "$TASKS" | grep -iE 'assemble.*debug|package.*debug' || true
 
@@ -185,7 +184,7 @@ jobs:
             exit 1
           fi
 
-          ./gradlew ":ZalithLauncherNew:$TASK" \
+          ./gradlew ":ZalithLauncher:$TASK" \
             -Darch=${{ matrix.arch }} \
             --no-daemon
 
@@ -193,23 +192,23 @@ jobs:
         run: |
           mkdir -p output
 
-          APK=$(find ZalithLauncherNew/build/outputs/apk \
+          APK=$(find ZalithLauncher/build/outputs/apk \
             -type f -name "*.apk" \
             | grep -i debug \
             | head -n 1)
 
           if [ -z "$APK" ]; then
             echo "Debug APK not found!"
-            find ZalithLauncherNew/build/outputs -type f
+            find ZalithLauncher/build/outputs -type f
             exit 1
           fi
 
-          cp "$APK" output/ZalithLauncherNew-debug-arm64.apk
+          cp "$APK" output/ZalithLauncher-debug-arm64.apk
 
       - name: Upload Debug
         uses: actions/upload-artifact@v4
         with:
-          name: ZalithLauncherNew-Debug-arm64
-          path: output/ZalithLauncherNew-debug-arm64.apk
+          name: ZalithLauncher-Debug-arm64
+          path: output/ZalithLauncher-debug-arm64.apk
           if-no-files-found: error
           
